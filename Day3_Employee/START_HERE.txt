@@ -1,0 +1,43 @@
+DAY 3: EMPLOYEE MANAGEMENT SYSTEM – local Windows lab
+Use fictional records only. No other day's files or cloud accounts are required.
+
+1. Extract this ZIP to a writable folder. In VS Code select File > Open Folder.
+   Open Day3_Employee. You should see backend and frontend side by side.
+2. Install Node.js 24.x (with npm) and MongoDB Community Server as a local
+   Windows service before class. Use a new local database for the lab.
+3. Terminal > New Terminal. Use Command Prompt, not a running server prompt.
+   Each terminal starts inside Day3_Employee. Run one line at a time.
+
+Terminal 1, first run:
+node -v
+npm -v
+sc query MongoDB
+   If the service is stopped: in an administrator Command Prompt run
+   net start MongoDB
+   Wait for RUNNING, return to your project terminal, then run:
+cd backend
+npm ci
+npm run setup
+npm start
+
+   Wait for MongoDB connected. Visit http://127.0.0.1:5055/api/health
+   Look for "connected". Leave the terminal running.
+
+Terminal 2, first run (click + in VS Code and start at Day3_Employee):
+cd frontend
+npm ci
+npm run dev
+
+   Open http://localhost:5173/ in a browser.
+   Use the admin row in backend/logins.txt. Each row is a username, spaces,
+   then the generated password. Copy only the last part for Password.
+   Use hr or asha to change roles after Sign out. Do not project passwords.
+   Refreshing React clears your login. Your MongoDB records remain.
+
+Next class: check MongoDB and reopen two terminals in the project root.
+   Terminal 1: cd backend    then    npm start
+   Terminal 2: cd frontend   then    npm run dev
+   Press Ctrl+C in each terminal to stop the app. Keep the settings and logins.
+   Do not send your working folder to classmates. Share the clean ZIP.
+
+For the class exercise and troubleshooting, see README.md.
